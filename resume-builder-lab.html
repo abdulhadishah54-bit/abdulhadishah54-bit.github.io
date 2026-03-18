@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Builder Lab – ATS Resume | Middle East Jobs</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --dark: #0B0F1A;
+  --dark2: #131929;
+  --dark3: #1C2540;
+  --white: #F5F2EB;
+  --accent: #2A5FD4;
+  --green: #1DB87E;
+  --red: #D43F3F;
+  --text-muted: #8A94B2;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── NOISE OVERLAY ─── */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:9999;
+  opacity:.4;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+  background: rgba(11,15,26,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+
+.logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--white);
+}
+.logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 500;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  transition: color .3s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--dark) !important;
+  padding: .5rem 1.4rem;
+  border-radius: 4px;
+  font-weight: 700 !important;
+  transition: background .3s !important;
+}
+.nav-cta:hover { background: var(--gold-light) !important; color: var(--dark) !important; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 7rem 3rem 4rem;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(42,95,212,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 60%),
+    var(--dark);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: .4rem 1rem;
+  border-radius: 100px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero-badge::before {
+  content:'';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 1.5s ease infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:.5; transform:scale(1.4); }
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+  animation: fadeUp 0.7s ease both 0.1s;
+}
+
+h1 .gold { color: var(--gold); }
+h1 .outline {
+  -webkit-text-stroke: 2px var(--gold);
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 540px;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.7s ease both 0.2s;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: fadeUp 0.7s ease both 0.3s;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--dark);
+  padding: .9rem 2.2rem;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  letter-spacing: .03em;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.45); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  padding: .9rem 2.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  transition: border-color .2s, color .2s;
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 3.5rem;
+  animation: fadeUp 0.7s ease both 0.4s;
+}
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+.stat-label {
+  font-size: .8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.hero-visual {
+  position: absolute;
+  right: -2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46%;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  z-index: 2;
+  animation: slideIn 0.9s ease both 0.3s;
+}
+
+@keyframes slideIn {
+  from { opacity:0; transform:translateY(-50%) translateX(60px); }
+  to { opacity:1; transform:translateY(-50%) translateX(0); }
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* ─── RESUME CARDS ─── */
+.resume-card {
+  background: var(--dark2);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  width: 260px;
+  flex-shrink: 0;
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.resume-card-bad {
+  transform: rotate(-4deg) translateY(20px);
+  opacity: .85;
+}
+
+.resume-card-good {
+  transform: rotate(2deg);
+  z-index: 3;
+}
+
+.resume-inner {
+  padding: 1.2rem;
+  font-size: .55rem;
+  line-height: 1.6;
+  font-family: 'Barlow', sans-serif;
+}
+
+.resume-header-bar {
+  background: var(--dark3);
+  padding: .8rem 1.2rem;
+  border-bottom: 2px solid var(--gold);
+}
+
+.resume-name {
+  font-weight: 700;
+  font-size: .75rem;
+  color: var(--white);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.resume-title-small {
+  font-size: .55rem;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.resume-section-title {
+  font-size: .6rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin: .5rem 0 .2rem;
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  padding-bottom: .15rem;
+}
+
+.resume-line {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.08);
+  margin: 2px 0;
+}
+.resume-line.w80 { width:80%; }
+.resume-line.w60 { width:60%; }
+.resume-line.w90 { width:90%; }
+.resume-line.w40 { width:40%; }
+
+/* STAMP */
+.stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-20deg);
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 4px solid var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .9rem;
+  font-weight: 800;
+  color: var(--red);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .9;
+  z-index: 10;
+  text-align: center;
+  line-height: 1.2;
+  box-shadow: inset 0 0 0 3px rgba(212,63,63,0.2);
+  background: rgba(212,63,63,0.05);
+}
+
+.stamp-accept {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(29,184,126,0.05);
+  box-shadow: inset 0 0 0 3px rgba(29,184,126,0.2), 0 0 30px rgba(29,184,126,0.2);
+}
+
+/* ─── SECTION COMMON ─── */
+section { padding: 6rem 3rem; }
+
+.section-label {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .75rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 560px;
+}
+
+/* ─── SERVICES ─── */
+.services { background: var(--dark2); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.service-card {
+  background: var(--dark);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+  cursor: pointer;
+}
+
+.service-card::before {
+  content:'';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201,168,76,0.25);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.service-card:hover::before { opacity: 1; }
+
+.service-icon {
+  width: 52px;
+  height: 52px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.service-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  margin-bottom: .5rem;
+  color: var(--white);
+}
+
+.service-desc {
+  font-size: .9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.service-tag {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--gold);
+  background: rgba(201,168,76,0.08);
+  padding: .25rem .7rem;
+  border-radius: 100px;
+  border: 1px solid rgba(201,168,76,0.2);
+}
+
+/* ─── BEFORE / AFTER ─── */
+.compare-section {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.compare-section::before {
+  content:'';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(42,95,212,0.06), transparent);
+}
+
+.compare-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 4rem;
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.compare-card {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+.compare-label {
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: .75rem;
+  margin-bottom: 1rem;
+}
+
+.compare-label.bad { color: var(--red); }
+.compare-label.good { color: var(--green); }
+
+.big-resume {
+  background: var(--dark2);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.big-resume-header {
+  padding: 1.5rem 1.8rem;
+  border-bottom: 2px solid var(--gold);
+}
+
+.big-resume-header.bad-header {
+  background: #1a1a2e;
+  border-bottom-color: rgba(255,255,255,0.1);
+}
+
+.big-resume-header.good-header {
+  background: var(--dark3);
+  border-bottom-color: var(--gold);
+}
+
+.big-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.big-job-title {
+  font-size: .85rem;
+  color: var(--gold);
+  margin-top: .1rem;
+}
+
+.big-resume-body {
+  padding: 1.5rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+}
+
+.section-h {
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  color: var(--gold);
+  padding-bottom: .3rem;
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+}
+
+.fake-line {
+  height: 7px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.07);
+  margin: 3px 0;
+}
+
+.big-stamp {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%) rotate(-20deg);
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 5px solid var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  text-align: center;
+  line-height: 1.2;
+  z-index: 10;
+  background: rgba(212,63,63,0.05);
+  box-shadow: inset 0 0 0 4px rgba(212,63,63,0.15), 0 0 50px rgba(212,63,63,0.1);
+}
+
+.big-stamp-accept {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(29,184,126,0.05);
+  box-shadow: inset 0 0 0 4px rgba(29,184,126,0.15), 0 0 60px rgba(29,184,126,0.15);
+}
+
+/* skill tags on good resume */
+.skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
+.skill-tag {
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.25);
+  color: var(--gold);
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: .2rem .55rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+/* ─── HOW IT WORKS ─── */
+.process { background: var(--dark2); }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+  position: relative;
+}
+
+.step {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  position: relative;
+}
+
+.step-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 4rem;
+  font-weight: 900;
+  color: rgba(201,168,76,0.12);
+  line-height: 1;
+  margin-bottom: .5rem;
+}
+
+.step-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.step-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  margin-bottom: .5rem;
+}
+
+.step-desc {
+  font-size: .88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ─── ATS INFO ─── */
+.ats-section {
+  background: var(--dark);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.ats-meter {
+  background: var(--dark2);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ats-meter::before {
+  content:'ATS';
+  position: absolute;
+  right: -1rem;
+  top: -1rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 8rem;
+  font-weight: 900;
+  color: rgba(201,168,76,0.04);
+  letter-spacing: -.05em;
+}
+
+.meter-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.meter-item {
+  margin-bottom: 1.4rem;
+}
+
+.meter-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: .82rem;
+  font-weight: 600;
+  margin-bottom: .5rem;
+}
+
+.meter-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  position: relative;
+  transition: width 1.5s ease;
+}
+
+/* ─── CONTACT ─── */
+.contact-section {
+  background: var(--dark2);
+  text-align: center;
+}
+
+.contact-card {
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 20px;
+  padding: 3rem;
+  max-width: 700px;
+  margin: 3rem auto 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-card::before {
+  content:'';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.contact-items {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+}
+
+.contact-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.contact-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: .04em;
+}
+
+.contact-type {
+  font-size: .7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  background: #25D366;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 1rem 2.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 2rem;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 8px 30px rgba(37,211,102,0.25);
+}
+.wa-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(37,211,102,0.4); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--dark);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+footer .logo { font-size: 1.1rem; }
+
+.footer-text {
+  font-size: .8rem;
+  color: var(--text-muted);
+}
+
+/* ─── MOBILE ─── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 7rem 1.5rem 4rem; }
+  .hero-visual { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .ats-section { grid-template-columns: 1fr; }
+  .compare-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+  footer { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Resume<span>Builder</span>Lab</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#compare">Samples</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#ats">ATS Score</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">🌍 ATS Resume · Middle East Jobs</div>
+
+    <h1>
+      Dust Off Your<br>
+      Resume,<br>
+      <span class="gold">Get the Interview!</span>
+    </h1>
+
+    <p class="hero-sub">
+      Welcome to <strong>Resume Builder Lab</strong> — your Middle East job search partner. We craft ATS-optimized resumes, CVs, and cover letters that get through automated filters and land on hiring managers' desks.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">📄 Build My Resume</a>
+      <a href="#compare" class="btn-secondary">See Samples →</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">ATS Pass Rate</div>
+      </div>
+      <div>
+        <div class="stat-num">3×</div>
+        <div class="stat-label">More Interviews</div>
+      </div>
+      <div>
+        <div class="stat-num">48h</div>
+        <div class="stat-label">Delivery Time</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Resume Previews -->
+  <div class="hero-visual">
+    <!-- BAD RESUME -->
+    <div class="resume-card resume-card-bad">
+      <div class="resume-header-bar">
+        <div class="resume-name" style="font-size:.6rem;color:#666;">my resume.docx</div>
+      </div>
+      <div class="resume-inner">
+        <div class="resume-line w80" style="background:rgba(255,255,255,0.05)"></div>
+        <div class="resume-line w60" style="background:rgba(255,255,255,0.05)"></div>
+        <div style="margin:6px 0; height:1px; background:rgba(255,255,255,0.05)"></div>
+        <div class="resume-line w90" style="background:rgba(255,255,255,0.05)"></div>
+        <div class="resume-line w70" style="background:rgba(255,255,255,0.05);width:70%"></div>
+        <div class="resume-line w80" style="background:rgba(255,255,255,0.05)"></div>
+        <div style="margin:6px 0; height:1px; background:rgba(255,255,255,0.05)"></div>
+        <div class="resume-line" style="width:50%;background:rgba(255,255,255,0.05)"></div>
+        <div class="resume-line w80" style="background:rgba(255,255,255,0.05)"></div>
+        <div class="resume-line w60" style="background:rgba(255,255,255,0.05)"></div>
+      </div>
+      <div class="stamp">REJECTED</div>
+    </div>
+
+    <!-- GOOD RESUME -->
+    <div class="resume-card resume-card-good">
+      <div class="resume-header-bar" style="background:var(--dark3);">
+        <div class="resume-name">Ahmed Al-Rashid</div>
+        <div class="resume-title-small">Senior Project Manager</div>
+      </div>
+      <div class="resume-inner">
+        <div class="resume-section-title">Profile</div>
+        <div class="resume-line w90"></div>
+        <div class="resume-line w80"></div>
+        <div class="resume-section-title">Experience</div>
+        <div class="resume-line w60"></div>
+        <div class="resume-line w90"></div>
+        <div class="resume-line w80"></div>
+        <div class="resume-line w70" style="width:70%"></div>
+        <div class="resume-section-title">Skills</div>
+        <div class="resume-line w80"></div>
+        <div class="resume-line w60"></div>
+        <div class="resume-section-title">Education</div>
+        <div class="resume-line w90"></div>
+        <div class="resume-line w40"></div>
+      </div>
+      <div class="stamp stamp-accept">ACCEPTED ✓</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What We Offer</div>
+  <div class="section-title">Professional Document<br>Drafting & Arranging</div>
+  <p class="section-sub">Every document is tailored, keyword-optimized, and formatted for both ATS robots and human recruiters across the Middle East market.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📄</div>
+      <div class="service-name">ATS-Optimized Resume</div>
+      <div class="service-desc">Keyword-rich, cleanly formatted resumes engineered to score 90%+ on applicant tracking systems used by top Middle East employers.</div>
+      <span class="service-tag">Most Popular</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <div class="service-name">Professional CV</div>
+      <div class="service-desc">Comprehensive curriculum vitae for academic, medical, and senior executive roles. Complete with publications, certifications & achievements.</div>
+      <span class="service-tag">2–3 Pages</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✉️</div>
+      <div class="service-name">Cover Letter</div>
+      <div class="service-desc">Compelling, personalized cover letters that tell your story, address employer needs, and make you the obvious choice before the interview.</div>
+      <span class="service-tag">Per Role</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <div class="service-name">LinkedIn Profile</div>
+      <div class="service-desc">Full LinkedIn makeover with optimized headline, summary, and keywords so recruiters in Riyadh, Dubai, and Tabuk find you first.</div>
+      <span class="service-tag">Profile Revamp</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗂️</div>
+      <div class="service-name">Document Drafting</div>
+      <div class="service-desc">From scratch or from rough notes — we draft, structure, and professionally format any career document you need for the Gulf market.</div>
+      <span class="service-tag">Full Draft</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Resume Rearranging</div>
+      <div class="service-desc">Already have a resume? We restructure, reorder, and enhance your existing document using proven layouts that get callbacks.</div>
+      <span class="service-tag">Quick Turnaround</span>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE SECTION -->
+<section class="compare-section" id="compare">
+  <div style="max-width:1100px;margin:0 auto;position:relative;z-index:2;">
+    <div class="section-label" style="text-align:center;">Resume Comparison</div>
+    <div class="section-title" style="text-align:center;margin:0 auto 1rem;">Before & After</div>
+    <p class="section-sub" style="text-align:center;margin:0 auto;">See the real difference a professional resume makes — from instant rejection to instant callback.</p>
+
+    <div class="compare-wrapper">
+      <!-- BAD -->
+      <div>
+        <div class="compare-label bad">❌ Rejected Resume</div>
+        <div class="big-resume">
+          <div class="big-resume-header bad-header">
+            <div class="big-name" style="color:#888;font-size:1.1rem;">Mohammed's Resume</div>
+            <div class="big-job-title" style="color:#555;">looking for job</div>
+          </div>
+          <div class="big-resume-body">
+            <div class="section-h" style="color:#555;">About me</div>
+            <div class="fake-line w90" style="width:90%"></div>
+            <div class="fake-line" style="width:75%"></div>
+            <div class="fake-line" style="width:85%"></div>
+
+            <div class="section-h" style="color:#555;margin-top:.5rem;">Work</div>
+            <div class="fake-line" style="width:60%;background:rgba(255,255,255,0.05)"></div>
+            <div class="fake-line" style="width:90%;background:rgba(255,255,255,0.05)"></div>
+            <div class="fake-line" style="width:80%;background:rgba(255,255,255,0.05)"></div>
+
+            <div class="section-h" style="color:#555;margin-top:.5rem;">Skills</div>
+            <div class="fake-line" style="width:70%;background:rgba(255,255,255,0.05)"></div>
+
+            <div class="section-h" style="color:#555;margin-top:.5rem;">Education</div>
+            <div class="fake-line" style="width:80%;background:rgba(255,255,255,0.05)"></div>
+            <div class="fake-line" style="width:55%;background:rgba(255,255,255,0.05)"></div>
+
+            <div style="height:1.5rem"></div>
+          </div>
+          <div class="big-stamp">REJECTED<br>BY ATS</div>
+        </div>
+        <div style="margin-top:1rem;padding:1rem;background:rgba(212,63,63,0.08);border:1px solid rgba(212,63,63,0.2);border-radius:8px;">
+          <div style="font-size:.75rem;font-weight:700;color:var(--red);margin-bottom:.5rem;">❌ Why It Failed:</div>
+          <ul style="font-size:.78rem;color:var(--text-muted);line-height:1.8;padding-left:1rem;">
+            <li>No ATS keywords found</li>
+            <li>Unprofessional formatting</li>
+            <li>Missing quantified achievements</li>
+            <li>Vague section headers</li>
+            <li>No action verbs used</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- GOOD -->
+      <div>
+        <div class="compare-label good">✅ Accepted Resume</div>
+        <div class="big-resume" style="border-color:rgba(29,184,126,0.15);">
+          <div class="big-resume-header good-header">
+            <div class="big-name">Mohammed Al-Qahtani</div>
+            <div class="big-job-title">Senior Project Manager | PMP® | 8 Years GCC Experience</div>
+          </div>
+          <div class="big-resume-body">
+            <div class="section-h">Professional Summary</div>
+            <div class="fake-line" style="width:95%;background:rgba(29,184,126,0.12)"></div>
+            <div class="fake-line" style="width:80%;background:rgba(29,184,126,0.12)"></div>
+
+            <div class="section-h" style="margin-top:.5rem;">Core Competencies</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Project Planning</span>
+              <span class="skill-tag">Agile / Scrum</span>
+              <span class="skill-tag">Stakeholder Mgmt</span>
+              <span class="skill-tag">Risk Analysis</span>
+              <span class="skill-tag">MS Project</span>
+            </div>
+
+            <div class="section-h" style="margin-top:.8rem;">Professional Experience</div>
+            <div style="font-size:.65rem;color:var(--gold);font-weight:700;margin-bottom:.3rem;">Senior PM · Saudi Aramco · 2019–Present</div>
+            <div class="fake-line" style="width:95%;background:rgba(201,168,76,0.1)"></div>
+            <div class="fake-line" style="width:85%;background:rgba(201,168,76,0.1)"></div>
+            <div class="fake-line" style="width:78%;background:rgba(201,168,76,0.1)"></div>
+
+            <div class="section-h" style="margin-top:.5rem;">Education & Certifications</div>
+            <div class="fake-line" style="width:85%;background:rgba(29,184,126,0.08)"></div>
+            <div class="fake-line" style="width:65%;background:rgba(29,184,126,0.08)"></div>
+
+            <div style="height:.5rem"></div>
+          </div>
+          <div class="big-stamp big-stamp-accept">ACCEPTED ✓</div>
+        </div>
+        <div style="margin-top:1rem;padding:1rem;background:rgba(29,184,126,0.08);border:1px solid rgba(29,184,126,0.2);border-radius:8px;">
+          <div style="font-size:.75rem;font-weight:700;color:var(--green);margin-bottom:.5rem;">✅ Why It Works:</div>
+          <ul style="font-size:.78rem;color:var(--text-muted);line-height:1.8;padding-left:1rem;">
+            <li>100% ATS keyword optimized</li>
+            <li>Clean professional formatting</li>
+            <li>Quantified achievements included</li>
+            <li>Industry-standard section titles</li>
+            <li>Strong action verbs throughout</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div style="text-align:center;">
+    <div class="section-label">How It Works</div>
+    <div class="section-title">Simple 4-Step Process</div>
+    <p class="section-sub" style="margin:0 auto;">From first contact to your polished, interview-ready documents — fast and stress-free.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">💬</div>
+      <div class="step-name">Contact Us</div>
+      <div class="step-desc">Reach us via WhatsApp. Tell us your target role, industry, and experience level.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">📤</div>
+      <div class="step-name">Share Your Info</div>
+      <div class="step-desc">Send your existing resume or raw notes. We handle everything from scratch if needed.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">⚙️</div>
+      <div class="step-name">We Craft & Optimize</div>
+      <div class="step-desc">Our specialists write, format, and ATS-optimize your documents within 48 hours.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">🎉</div>
+      <div class="step-name">Receive & Apply</div>
+      <div class="step-desc">Get your polished documents in Word & PDF format. Apply with full confidence.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ATS SCORE -->
+<section class="ats-section" id="ats" style="padding:6rem 3rem;">
+  <div>
+    <div class="section-label">ATS Intelligence</div>
+    <div class="section-title">What Is an ATS<br>Resume?</div>
+    <p style="color:var(--text-muted);line-height:1.75;margin-top:1rem;font-size:1rem;">
+      Over <strong style="color:var(--gold);">75% of resumes</strong> are rejected by Applicant Tracking Systems before a human ever sees them. ATS software scans for specific keywords, formatting, and structure.
+    </p>
+    <p style="color:var(--text-muted);line-height:1.75;margin-top:1rem;font-size:1rem;">
+      At <strong style="color:var(--white);">Resume Builder Lab</strong>, every document we create is engineered to pass ATS filters at companies across Saudi Arabia, UAE, Qatar, Kuwait, and the wider GCC region.
+    </p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;">
+      <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:.6rem 1.2rem;border-radius:6px;font-size:.82rem;color:var(--gold);font-weight:600;">🏢 Saudi Aramco Compatible</div>
+      <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:.6rem 1.2rem;border-radius:6px;font-size:.82rem;color:var(--gold);font-weight:600;">🏦 NEOM & MEGA Projects</div>
+      <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:.6rem 1.2rem;border-radius:6px;font-size:.82rem;color:var(--gold);font-weight:600;">✈️ Gulf Airlines & Hotels</div>
+    </div>
+  </div>
+
+  <div class="ats-meter">
+    <div class="meter-title">ATS Score Comparison</div>
+
+    <div class="meter-item">
+      <div class="meter-label">
+        <span>Before (Average Resume)</span>
+        <span style="color:var(--red);">34%</span>
+      </div>
+      <div class="meter-bar">
+        <div class="meter-fill" style="width:34%;background:linear-gradient(90deg,var(--red),#ff6b6b);"></div>
+      </div>
+    </div>
+
+    <div class="meter-item">
+      <div class="meter-label">
+        <span>Industry Average</span>
+        <span style="color:var(--text-muted);">58%</span>
+      </div>
+      <div class="meter-bar">
+        <div class="meter-fill" style="width:58%;background:linear-gradient(90deg,var(--text-muted),#aaa);"></div>
+      </div>
+    </div>
+
+    <div class="meter-item">
+      <div class="meter-label">
+        <span style="color:var(--gold);">After Resume Builder Lab ✦</span>
+        <span style="color:var(--green);">96%</span>
+      </div>
+      <div class="meter-bar">
+        <div class="meter-fill" style="width:96%;"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.06);">
+      <div style="font-size:.75rem;color:var(--text-muted);line-height:1.8;">
+        ✦ Keywords &nbsp; ✦ Formatting &nbsp; ✦ Section Headers<br>
+        ✦ File Format &nbsp; ✦ Action Verbs &nbsp; ✦ Quantified Results
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <div class="section-title">Ready to Land<br>Your Dream Job?</div>
+  <p class="section-sub" style="margin:0 auto;">Contact us today via WhatsApp. Fast, personal, and professional service from Tabuk, Saudi Arabia.</p>
+
+  <div class="contact-card">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;">Resume Builder Lab</div>
+    <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:.3rem;">Let's Build Your Future</div>
+    <div style="color:var(--text-muted);font-size:.9rem;">ATS Resume · Middle East Jobs · Tabuk, Saudi Arabia</div>
+
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div class="contact-val">0580321450</div>
+        <div class="contact-type">WhatsApp & Phone</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-val">Tabuk</div>
+        <div class="contact-type">Saudi Arabia</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⏱️</div>
+        <div class="contact-val">48 Hours</div>
+        <div class="contact-type">Delivery Time</div>
+      </div>
+    </div>
+
+    <a href="https://wa.me/966580321450?text=Hello%20Resume%20Builder%20Lab%2C%20I%20need%20help%20with%20my%20resume!" class="wa-btn" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat on WhatsApp Now
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Resume<span>Builder</span>Lab</div>
+  <div class="footer-text">ATS Resume · Middle East Jobs · Tabuk, Saudi Arabia · WhatsApp: 0580321450</div>
+  <div class="footer-text">© 2025 Resume Builder Lab. All rights reserved.</div>
+</footer>
+
+<script>
+// Animate meter bars on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.width = e.target.dataset.width;
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.meter-fill').forEach(el => {
+  const w = el.style.width;
+  el.dataset.width = w;
+  el.style.width = '0%';
+  observer.observe(el);
+});
+
+// Smooth section entrance
+const fadeObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card, .step').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  fadeObs.observe(el);
+});
+</script>
+</body>
+</html>
